@@ -18,13 +18,13 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 
 ## Project links
 
-Every idea has a related repository, but most are not built yet: **5 are working, 14 are design write-ups without code, and 1 is an empty scaffold.** They do not cover every feature listed below.
+Every idea has a related repository, but most are not built yet: **6 are working, 13 are design write-ups without code, and 1 is an empty scaffold.** They do not cover every feature listed below.
 
 | # | Project | Repository | Status |
 | --- | --- | --- | --- |
 | 1 | [Custom Matrix Multiplication Kernel using CUDA & CUTLASS](#project-1-custom-matrix-multiplication-kernel-using-cuda--cutlass) | [CUDA Matrix & Image Processing Library](https://github.com/krhrishabh14/High-Performance-CUDA-Accelerated-Matrix-Image-Processing-Library) | Working, with benchmarks. Does not use CUTLASS |
 | 2 | [GPU-Accelerated Parallel Graph Processing Engine](#project-2-gpu-accelerated-parallel-graph-processing-engine) | [CUDA Graph Processing Engine](https://github.com/krhrishabh14/CUDA-Graph-Processing-Engine) | Design only |
-| 3 | [Custom Memory Allocator for Heterogeneous Computing](#project-3-custom-memory-allocator-for-heterogeneous-computing) | [CUDA Memory Pool Allocator](https://github.com/krhrishabh14/CUDA-Memory-Pool-Allocator) | Design only |
+| 3 | [Custom Memory Allocator for Heterogeneous Computing](#project-3-custom-memory-allocator-for-heterogeneous-computing) | [CUDA Memory Pool Allocator](https://github.com/krhrishabh14/CUDA-Memory-Pool-Allocator) | Working, with benchmarks |
 | 4 | [CUDA-Based Ray-Tracing Pipeline](#project-4-cuda-based-ray-tracing-pipeline) | [CUDA Path Tracer](https://github.com/krhrishabh14/CUDA-Path-Tracer) | Design only |
 | 5 | [TensorRT Optimized Multi-Stream Video Pipeline](#project-5-tensorrt-optimized-multi-stream-video-pipeline) | [Edge Vision Pipeline for Jetson](https://github.com/krhrishabh14/Low-Latency-Edge-Vision-Pipeline-on-Jetson-Nano-Orin) | Working with one video stream on a laptop GPU |
 | 6 | [Jetson Edge AI Monitoring System with Isaac ROS](#project-6-jetson-edge-ai-monitoring-system-with-isaac-ros) | [Edge Vision Pipeline design](https://github.com/krhrishabh14/Real-Time-Edge-AI-Vision-Pipeline-NVIDIA-Jetson-C-) | Design only. Does not cover Isaac ROS |
@@ -60,7 +60,7 @@ Every idea has a related repository, but most are not built yet: **5 are working
 - *Skills needed:* Parallel Graph Algorithms, CUDA C++, Memory Coalescing, Lock-free Synchronization, CUDA Atomics, Load Balancing.
 
 ### Project 3: Custom Memory Allocator for Heterogeneous Computing
-- *Repository:* [CUDA Memory Pool Allocator](https://github.com/krhrishabh14/CUDA-Memory-Pool-Allocator) (design only)
+- *Repository:* [CUDA Memory Pool Allocator](https://github.com/krhrishabh14/CUDA-Memory-Pool-Allocator) (working, with benchmarks)
 - *Goal:* Write a memory manager for host and GPU memory that reduces allocation overhead and fragmentation.
 - *Key Features:* Free-list & pool allocation strategies, pinned host memory management, asynchronous CUDA stream allocations (`cudaMallocAsync`), page-locked memory page caching.
 - *Skills needed:* C++ Memory Management, Heterogeneous Memory Models, CUDA Driver & Runtime API, PCIe Host-Device Transfer Bandwidth Optimization.
