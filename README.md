@@ -18,7 +18,7 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 
 ## Project links
 
-Eight of the 20 ideas have a related repository so far. They do not cover every feature listed below.
+Nine of the 20 ideas have a related repository so far. They do not cover every feature listed below.
 
 | # | Project | Repository | Status |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Eight of the 20 ideas have a related repository so far. They do not cover every 
 | 13 | [Verilog/SystemVerilog RISC-V CPU Core](#project-13-verilogsystemverilog-risc-v-cpu-core) | [RISC-V with Vector Unit](https://github.com/krhrishabh14/RISC-V-Microprocessor-with-Custom-Vector-Processing-Unit-VPU-) | Working in simulation, not synthesized |
 | 14 | [Hardware Accelerator for Neural Networks (NVDLA-style)](#project-14-hardware-accelerator-for-neural-networks-nvdla-style) | [Fixed-Point Matrix Accelerator](https://github.com/krhrishabh14/Fixed-Point-Matrix-Multiplication-Accelerator-on-FPGA-RTL-Verilog-) | Design only |
 | 15 | [PCIe / AXI Bus Protocol Controller](#project-15-pcie--axi-bus-protocol-controller) | [AXI4-Lite Memory Controller](https://github.com/krhrishabh14/AXI4-Lite-Compliant-Custom-Memory-Controller-Interconnect-SystemVerilog-) | Design only. Does not cover PCIe |
-| 16 | [GPU Functional Simulator](#project-16-gpu-functional-simulator) | None yet | Not started |
+| 16 | [GPU Functional Simulator](#project-16-gpu-functional-simulator) | [GPU Functional Simulator](https://github.com/krhrishabh14/GPU-Functional-Simulator) | Working, with estimated timing |
 | 17 | [Physically-Based Rendering (PBR) Engine with OpenUSD](#project-17-physically-based-rendering-pbr-engine-with-openusd) | None yet | Not started |
 | 18 | [Digital Twin Factory Floor Simulation](#project-18-digital-twin-factory-floor-simulation) | None yet | Not started |
 | 19 | [High-Speed Network Packet Processor (DPDK / RDMA)](#project-19-high-speed-network-packet-processor-dpdk--rdma) | None yet | Not started |
@@ -142,6 +142,7 @@ Eight of the 20 ideas have a related repository so far. They do not cover every 
 - *Skills needed:* PCIe Architecture, AXI4 Protocol, Bus Interconnects, SystemVerilog Assertions, Functional Verification, Hardware Interfaces.
 
 ### Project 16: GPU Functional Simulator
+- *Repository:* [GPU Functional Simulator](https://github.com/krhrishabh14/GPU-Functional-Simulator) (working, with estimated timing)
 - *Goal:* Write a GPU simulator that runs SIMT instructions and reports cache hit rates and warp scheduling.
 - *Key Features:* Warp scheduler simulation, scoreboarding mechanism, SIMT branching/divergence stacks, cache/memory hierarchy modeling.
 - *Skills needed:* C++, Computer Architecture, SIMT Execution Model, GPGPU Microarchitecture, Performance Modeling & Metrics.
