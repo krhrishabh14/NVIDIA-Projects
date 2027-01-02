@@ -2,11 +2,11 @@
 
 A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware design and graphics.
 
-> **These are ideas, not finished projects.** This repository has no code. The work I have started is under [Related repositories](#related-repositories).
+> **These are ideas, not 20 finished projects.** This repository has no code. See [Project links](#project-links) for the ones with their own repository.
 
 ## Table of Contents
 
-- [Related repositories](#related-repositories)
+- [Project links](#project-links)
 - [Category 1: Low-Level CUDA & GPU Acceleration](#category-1-low-level-cuda--gpu-acceleration)
 - [Category 2: Real-Time AI, Computer Vision & Edge Systems](#category-2-real-time-ai-computer-vision--edge-systems)
 - [Category 3: Machine Learning Infrastructure & LLM Inference](#category-3-machine-learning-infrastructure--llm-inference)
@@ -16,20 +16,39 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 
 ---
 
-## Related repositories
+## Project links
 
-| Repository | Status |
-| --- | --- |
-| [CUDA Matrix & Image Processing Library](https://github.com/krhrishabh14/High-Performance-CUDA-Accelerated-Matrix-Image-Processing-Library) | Working, with benchmarks |
-| [Linux Character Device Driver](https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver) | Basic driver, no PCIe yet |
-| [RISC-V with Vector Unit](https://github.com/krhrishabh14/RISC-V-Microprocessor-with-Custom-Vector-Processing-Unit-VPU-) | Vector register file only |
-| [Edge Vision Pipeline for Jetson](https://github.com/krhrishabh14/Low-Latency-Edge-Vision-Pipeline-on-Jetson-Nano-Orin) | Skeleton |
+Eight of the 20 ideas have a related repository so far. They do not cover every feature listed below.
+
+| # | Project | Repository | Status |
+| --- | --- | --- | --- |
+| 1 | [Custom Matrix Multiplication Kernel using CUDA & CUTLASS](#project-1-custom-matrix-multiplication-kernel-using-cuda--cutlass) | [CUDA Matrix & Image Processing Library](https://github.com/krhrishabh14/High-Performance-CUDA-Accelerated-Matrix-Image-Processing-Library) | Working, with benchmarks. Does not use CUTLASS |
+| 2 | [GPU-Accelerated Parallel Graph Processing Engine](#project-2-gpu-accelerated-parallel-graph-processing-engine) | None yet | Not started |
+| 3 | [Custom Memory Allocator for Heterogeneous Computing](#project-3-custom-memory-allocator-for-heterogeneous-computing) | None yet | Not started |
+| 4 | [CUDA-Based Ray-Tracing Pipeline](#project-4-cuda-based-ray-tracing-pipeline) | None yet | Not started |
+| 5 | [TensorRT Optimized Multi-Stream Video Pipeline](#project-5-tensorrt-optimized-multi-stream-video-pipeline) | [Edge Vision Pipeline for Jetson](https://github.com/krhrishabh14/Low-Latency-Edge-Vision-Pipeline-on-Jetson-Nano-Orin) | Working with one video stream on a laptop GPU |
+| 6 | [Jetson Edge AI Monitoring System with Isaac ROS](#project-6-jetson-edge-ai-monitoring-system-with-isaac-ros) | [Edge Vision Pipeline design](https://github.com/krhrishabh14/Real-Time-Edge-AI-Vision-Pipeline-NVIDIA-Jetson-C-) | Design only. Does not cover Isaac ROS |
+| 7 | [Real-Time Human Pose Estimation & Gesture Controller](#project-7-real-time-human-pose-estimation--gesture-controller) | None yet | Not started |
+| 8 | [Autonomous Navigation Agent with NVIDIA Omniverse / Isaac Sim](#project-8-autonomous-navigation-agent-with-nvidia-omniverse--isaac-sim) | None yet | Not started |
+| 9 | [Custom LLM Inference Engine with FlashAttention](#project-9-custom-llm-inference-engine-with-flashattention) | None yet | Not started |
+| 10 | [Enterprise Multimodal RAG Pipeline using NVIDIA NIM](#project-10-enterprise-multimodal-rag-pipeline-using-nvidia-nim) | [Hybrid Graph + Vector RAG Engine](https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend) | Empty scaffold. Does not cover NVIDIA NIM |
+| 11 | [Multi-GPU Distributed Fine-Tuning Pipeline](#project-11-multi-gpu-distributed-fine-tuning-pipeline) | None yet | Not started |
+| 12 | [High-Performance Distributed Key-Value Store (RAPIDS / cuDF)](#project-12-high-performance-distributed-key-value-store-rapids--cudf) | None yet | Not started |
+| 13 | [Verilog/SystemVerilog RISC-V CPU Core](#project-13-verilogsystemverilog-risc-v-cpu-core) | [RISC-V with Vector Unit](https://github.com/krhrishabh14/RISC-V-Microprocessor-with-Custom-Vector-Processing-Unit-VPU-) | Working in simulation, not synthesized |
+| 14 | [Hardware Accelerator for Neural Networks (NVDLA-style)](#project-14-hardware-accelerator-for-neural-networks-nvdla-style) | [Fixed-Point Matrix Accelerator](https://github.com/krhrishabh14/Fixed-Point-Matrix-Multiplication-Accelerator-on-FPGA-RTL-Verilog-) | Design only |
+| 15 | [PCIe / AXI Bus Protocol Controller](#project-15-pcie--axi-bus-protocol-controller) | [AXI4-Lite Memory Controller](https://github.com/krhrishabh14/AXI4-Lite-Compliant-Custom-Memory-Controller-Interconnect-SystemVerilog-) | Design only. Does not cover PCIe |
+| 16 | [GPU Functional Simulator](#project-16-gpu-functional-simulator) | None yet | Not started |
+| 17 | [Physically-Based Rendering (PBR) Engine with OpenUSD](#project-17-physically-based-rendering-pbr-engine-with-openusd) | None yet | Not started |
+| 18 | [Digital Twin Factory Floor Simulation](#project-18-digital-twin-factory-floor-simulation) | None yet | Not started |
+| 19 | [High-Speed Network Packet Processor (DPDK / RDMA)](#project-19-high-speed-network-packet-processor-dpdk--rdma) | None yet | Not started |
+| 20 | [Linux Kernel Driver for a PCIe Virtual Device](#project-20-linux-kernel-driver-for-a-pcie-virtual-device) | [Linux Character Device Driver](https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver) | Working, tested in QEMU |
 
 ---
 
 ## Category 1: Low-Level CUDA & GPU Acceleration
 
 ### Project 1: Custom Matrix Multiplication Kernel using CUDA & CUTLASS
+- *Repository:* [CUDA Matrix & Image Processing Library](https://github.com/krhrishabh14/High-Performance-CUDA-Accelerated-Matrix-Image-Processing-Library) (working, with benchmarks. Does not use CUTLASS)
 - *Goal:* Write GEMM kernels in CUDA, moving from a naive version to tiling, shared memory and Tensor Cores with CUTLASS.
 - *Key Features:* Tiled GEMM with shared memory, double buffering / software pipelining, warp-level matrix operations (WMMA), CUTLASS integration.
 - *Skills needed:* CUDA C++, Modern C++20, GPU Architecture (SMs, Warps, Shared Memory, Tensor Cores), CUTLASS Library, Memory Alignment & Coalescing, Nsight Compute / Nsight Systems profiling.
@@ -54,11 +73,13 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 ## Category 2: Real-Time AI, Computer Vision & Edge Systems
 
 ### Project 5: TensorRT Optimized Multi-Stream Video Pipeline
+- *Repository:* [Edge Vision Pipeline for Jetson](https://github.com/krhrishabh14/Low-Latency-Edge-Vision-Pipeline-on-Jetson-Nano-Orin) (working with one video stream on a laptop GPU)
 - *Goal:* Build a video analytics engine that decodes and runs inference on 16 or more HD RTSP streams at once.
 - *Key Features:* DeepStream-style pipeline, ONNX model parsing, FP16/INT8 post-training quantization with calibration, zero-copy CUDA IPC memory sharing.
 - *Skills needed:* NVIDIA TensorRT, DeepStream SDK, GStreamer, Video Decoders (NVDEC/NVENC), INT8 Quantization, C++ / Python API.
 
 ### Project 6: Jetson Edge AI Monitoring System with Isaac ROS
+- *Repository:* [Edge Vision Pipeline design](https://github.com/krhrishabh14/Real-Time-Edge-AI-Vision-Pipeline-NVIDIA-Jetson-C-) (design only. Does not cover Isaac ROS)
 - *Goal:* Build a monitoring system on Jetson Orin using Isaac ROS nodes.
 - *Key Features:* Hardware-accelerated image processing (NVMM), ROS 2 Humble workspace, real-time object detection and tracking, power/thermal throttling management.
 - *Skills needed:* Embedded Linux, NVIDIA Jetson SDK (JetPack), ROS 2, Isaac ROS, Hardware Acceleration, Edge AI, Docker containerization.
@@ -83,6 +104,7 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 - *Skills needed:* Transformer Architecture, CUDA C++, FlashAttention, Memory Bandwidth Optimization, C++ Multi-threading, PyTorch C++ Extensions (LibTorch).
 
 ### Project 10: Enterprise Multimodal RAG Pipeline using NVIDIA NIM
+- *Repository:* [Hybrid Graph + Vector RAG Engine](https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend) (empty scaffold. Does not cover NVIDIA NIM)
 - *Goal:* Build a RAG system over text, PDFs and images using NVIDIA NIM microservices.
 - *Key Features:* NVIDIA NeMo Retriever integration, vector database indexing (Milvus/Faiss), GPU-accelerated embeddings, LLM orchestration via NVIDIA NIM endpoints.
 - *Skills needed:* NVIDIA NIM, NeMo Framework, Vector Databases (Milvus/Qdrant), Python, FastAPI, RAG Architecture, LangChain/LlamaIndex.
@@ -102,16 +124,19 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 ## Category 4: Hardware Description, ASIC & Computer Architecture
 
 ### Project 13: Verilog/SystemVerilog RISC-V CPU Core
+- *Repository:* [RISC-V with Vector Unit](https://github.com/krhrishabh14/RISC-V-Microprocessor-with-Custom-Vector-Processing-Unit-VPU-) (working in simulation, not synthesized)
 - *Goal:* Design and synthesize a 5-stage RV32I core with hazard detection and forwarding.
 - *Key Features:* Standard 5-stage pipeline (IF, ID, EX, MEM, WB), branch prediction unit, forwarding/stalling mechanism, SystemVerilog testbenches with UVM.
 - *Skills needed:* SystemVerilog / Verilog, Computer Architecture, Digital Logic Design, RISC-V ISA, ModelSim/Icarus Verilog, EDA Synthesis Tools.
 
 ### Project 14: Hardware Accelerator for Neural Networks (NVDLA-style)
+- *Repository:* [Fixed-Point Matrix Accelerator](https://github.com/krhrishabh14/Fixed-Point-Matrix-Multiplication-Accelerator-on-FPGA-RTL-Verilog-) (design only)
 - *Goal:* Design an NVDLA-style accelerator for 2D convolution and matrix operations.
 - *Key Features:* Systolic array architecture, weight/activation buffers, configurable precision support (INT8/FP16), AXI4 bus interface integration.
 - *Skills needed:* Hardware Description Languages (HDL), Systolic Arrays, Deep Learning HW Accelerators, AXI Protocol, Vivado / Synopsys Design Compiler.
 
 ### Project 15: PCIe / AXI Bus Protocol Controller
+- *Repository:* [AXI4-Lite Memory Controller](https://github.com/krhrishabh14/AXI4-Lite-Compliant-Custom-Memory-Controller-Interconnect-SystemVerilog-) (design only. Does not cover PCIe)
 - *Goal:* Write an AXI4-Lite and PCIe bus controller for transfers between a host and custom hardware.
 - *Key Features:* Master/Slave state machines, burst transaction handling, split transactions, DMA engine integration, SystemVerilog assertions (SVA).
 - *Skills needed:* PCIe Architecture, AXI4 Protocol, Bus Interconnects, SystemVerilog Assertions, Functional Verification, Hardware Interfaces.
@@ -141,6 +166,7 @@ A study list of 20 project ideas in CUDA, edge AI, LLM infrastructure, hardware 
 - *Skills needed:* C++, DPDK (Data Plane Development Kit), RDMA / InfiniBand, Linux Networking, Kernel-Bypass Protocols, PCIe Bandwidth Tuning.
 
 ### Project 20: Linux Kernel Driver for a PCIe Virtual Device
+- *Repository:* [Linux Character Device Driver](https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver) (working, tested in QEMU)
 - *Goal:* Write a Linux character driver for a simulated PCIe accelerator, with `ioctl` and DMA.
 - *Key Features:* Character device registration, DMA buffer allocation (`dma_alloc_coherent`), interrupt handling (MSI-X), memory mapping (`mmap`), `sysfs`/`procfs` interfaces.
 - *Skills needed:* Linux Kernel Programming, C, PCIe Device Drivers, Memory Management (DMA, Page Tables), Concurrency & Synchronization (Spinlocks, Mutexes).
